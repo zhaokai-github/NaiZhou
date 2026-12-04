@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1016">
+  <title>FF14 奶轴排布器</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="boot">正在加载…</div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <noscript>
+    <div class="boot">这个页面需要启用 JavaScript 才能使用。</div>
+  </noscript>
+  <script>
+    (function () {
+      function showBootError(message) {
+        var app = document.getElementById('app');
+        if (!app) return;
+        var boot = app.querySelector('.boot');
+        if (!boot) return;
+        boot.innerHTML = '<div style="max-width:620px;line-height:1.7;text-align:left">' +
+          '<div style="font-size:15px;font-weight:600;margin-bottom:8px;color:#f8fafc">页面没有加载成功</div>' +
+          '<div id="boot-error-detail" style="color:#fca5a5;word-break:break-word;margin-bottom:10px"></div>' +
+          '<div style="color:#94a3b8">请检查：index.html 和 assets/ 是否在同一目录；assets/ 里是否有 util.js、data.js、engine.js、config.js、cloud.js、app.js。按 F12 看 Console / Network 里的红色报错。</div>' +
+        '</div>';
+        var detail = document.getElementById('boot-error-detail');
+        if (detail) detail.textContent = message || '未知错误';
+      }
+
+      window.addEventListener('error', function (event) {
+        var target = event.target;
+        if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+          showBootError('资源加载失败：' + (target.src || target.href || target.tagName));
+        } else if (event.message) {
+          showBootError('脚本报错：' + event.message);
+        }
+      }, true);
+
+      setTimeout(function () {
+        var app = document.getElementById('app');
+        if (app && app.querySelector('.boot') && !window.NZ_APP) {
+          showBootError('脚本没有执行完（可能是 assets/ 路径不对，或某个脚本报错）。');
+        }
+      }, 5000);
+    })();
+  </script>
+  <script src="assets/util.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/cloud.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
