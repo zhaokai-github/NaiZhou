@@ -5,7 +5,7 @@
 //
 // 留空时，网页仍然可以本地使用；点“共享”会用本机模拟共享（只适合同一浏览器标签页测试）。
 window.NZ_CONFIG = {
-  supabaseUrl: 'https://cbupviqjwnwmgqtzhhwq.supabase.co/rest/v1/',
+  supabaseUrl: 'https://cbupviqjwnwmgqtzhhwq.supabase.co',
   supabaseAnonKey: 'sb_publishable_QDV_yI172erIBn217CUn7Q_zo3fOcdZ',
   supabaseLibUrl: 'assets/supabase.js'
 };
