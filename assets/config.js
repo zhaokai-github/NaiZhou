@@ -7,5 +7,5 @@
 window.NZ_CONFIG = {
   supabaseUrl: 'https://cbupviqjwnwmgqtzhhwq.supabase.co',
   supabaseAnonKey: 'sb_publishable_QDV_yI172erIBn217CUn7Q_zo3fOcdZ',
-  supabaseLibUrl: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+  supabaseLibUrl: 'assets/supabase.js'
 };
